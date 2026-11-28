@@ -1,6 +1,6 @@
 import QtQuick
 
-import qs.data
+import qs.services
 import qs.components
 
 Item{
