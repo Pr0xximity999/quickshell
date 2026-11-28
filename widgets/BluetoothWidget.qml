@@ -11,9 +11,10 @@ Item {
     RowLayout {
         id: layout
         anchors.fill: parent
+        spacing: 0
 
         Text {
-            text: ""
+            text: "  "
             horizontalAlignment: Text.AlignHCenter
         }
 

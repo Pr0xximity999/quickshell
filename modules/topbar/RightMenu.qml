@@ -17,7 +17,7 @@ RowLayout {
     layoutDirection: Qt.RightToLeft
 
     PowerButtonWidget {
-       id: power
+        id: power
         implicitWidth: Appearance.containerSize.small
         implicitHeight: Appearance.containerSize.small
     }
@@ -35,11 +35,9 @@ RowLayout {
         }
     }
 
-    StyledRectangle {
+    BarButton {
         id: volume
         implicitWidth: Appearance.containerSize.large
-        implicitHeight: Appearance.containerSize.small
-
         color: Appearance.color.red
 
         VolumeWidget {
@@ -47,11 +45,9 @@ RowLayout {
         }
     }
 
-    StyledRectangle {
+    BarButton {
         id: bluetooth
         implicitWidth: Appearance.containerSize.large
-        implicitHeight: Appearance.containerSize.small
-
         color: Appearance.color.blue
 
         BluetoothWidget {
