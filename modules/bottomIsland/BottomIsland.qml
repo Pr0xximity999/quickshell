@@ -43,6 +43,9 @@ Variants {
 
                 topLeftRadius: 10
                 topRightRadius: topLeftRadius
+
+                property bool focussed: false
+
                 border {
                     color: Appearance.color.secondary
                     width: 3
@@ -51,6 +54,12 @@ Variants {
 
                 HoverHandler {
                     id: hoverer
+                    onHoveredChanged: if(!hoverer.hovered) body.focussed = false
+                }
+                TapHandler {
+                    id: clicker
+
+                    onTapped: if(hoverer.hovered) body.focussed = true
                 }
 
                 ListView {
@@ -114,7 +123,7 @@ Variants {
                     State {
                         id: hoverState
                         name: "focussed"
-                        when: hoverer.hovered
+                        when: body.focussed
 
                         PropertyChanges {
                             body.anchors.bottomMargin: 0

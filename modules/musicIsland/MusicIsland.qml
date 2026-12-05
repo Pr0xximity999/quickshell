@@ -22,14 +22,15 @@ Variants {
 
             color: Appearance.color.transparent
             anchors.bottom: true
-            margins.bottom: -height + 5
+            margins.bottom: -height + 2
 
             anchors.right: true
             margins.right: screen.width / 8
 
             property bool focussed: false
+            property int x_scroll: 0
             property int x: screen.width - screen.width / 8 - width
-            property int y: screen.height - margins.bottom - height + 5 // Positions are flipped somehow
+            property int y: screen.height - x_scroll - height + 5 // Positions are flipped somehow
 
             MouseArea {
                 anchors.fill: parent
@@ -38,9 +39,9 @@ Variants {
                     window.focussed = !window.focussed;
 
                     if (window.focussed) {
-                        window.margins.bottom = 0;
+                        window.x_scroll = 0;
                     } else {
-                        window.margins.bottom = -window.height + 5;
+                        window.x_scroll = -window.height + 5;
                     }
                     Hyprland.dispatch(`hl.dsp.window.move({ window = "title:^kew -.*$", x = ${window.x}, y = ${window.y} })`);
                     Hyprland.dispatch(`hl.dsp.window.resize({ window = "title:^kew -.*$", x = ${window.width}, y = ${window.height} })`);
